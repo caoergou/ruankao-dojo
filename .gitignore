@@ -1,0 +1,21 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# 本地服务日志与备份
+local-server.log
+*.log
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 本机缓存、学习记录与原始资料
+__pycache__/
+*.pyc
+架构师练笔记录-*.json
+data/

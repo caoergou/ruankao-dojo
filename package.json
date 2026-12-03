@@ -1,0 +1,25 @@
+{
+  "name": "ruankao-dojo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "系统架构设计师回忆与论文表达训练：本地进度、原创模拟练习与离线单文件",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/caoergou/ruankao-dojo.git"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node scripts/check-assets.mjs && node scripts/check-syntax.mjs && node scripts/check-data.mjs",
+    "build:offline": "node scripts/build-offline.mjs",
+    "serve": "python3 scripts/serve.py",
+    "start": "python3 scripts/start-local.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.71.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ruankao-dojo",
+  "compatibility_date": "2026-10-01",
+  "observability": {
+    "enabled": false
+  },
+  // 纯静态站点：public/ 直接作为 Worker 静态资源发布，无需入口脚本
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // 绑定自定义域名时取消注释（域名需已托管在同一 Cloudflare 账号）
+  // "routes": [{ "pattern": "dojo.example.com", "custom_domain": true }]
+}
