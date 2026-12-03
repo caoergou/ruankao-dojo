@@ -79,4 +79,8 @@ document.addEventListener('compositionend',()=>{if(persistenceReady)save();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&persistenceReady)save();});
 addEventListener('pagehide',()=>{if(persistenceReady)save();});
 addEventListener('beforeunload',()=>{if(persistenceReady)save();});
-addEventListener('storage',e=>{if(persistenceReady&&e.key===KEY&&e.newValue!==expectedRaw)conflictNotice();});
+addEventListener('storage',e=>{
+ if(!persistenceReady||e.key!==KEY)return;
+ // Notifications may be delayed; compare the current record, not an older event value.
+ try{if(localStorage.getItem(KEY)!==expectedRaw)conflictNotice();}catch{conflictNotice();}
+});

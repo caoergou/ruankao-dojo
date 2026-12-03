@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "node scripts/check-assets.mjs && node scripts/check-syntax.mjs && node scripts/check-data.mjs",
+    "check": "node scripts/check-assets.mjs && node scripts/check-syntax.mjs && node scripts/check-data.mjs && node scripts/check-session.mjs",
     "build:offline": "node scripts/build-offline.mjs",
     "serve": "python3 scripts/serve.py",
     "start": "python3 scripts/start-local.py"

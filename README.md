@@ -1,21 +1,21 @@
-# 架构师练笔场 · ruankao-dojo
+<h1 align="center">架构师练笔场 · ruankao-dojo</h1>
 
-Local-first typing, recall, and writing practice for the System Architect exam.
+<p align="center">Local-first typing, recall, and writing practice for the System Architect exam.</p>
 
-**把软考论文，练成一场能通关的游戏。**
+<p align="center"><strong>把软考论文，练成一场能通关的游戏。</strong></p>
 
-> 作者自述：我的系统架构设计师论文，2026 年上半年是 **38 分**，下半年是 **48 分**，提高了 **10 分**。
+<p align="center">作者自述：我的系统架构设计师论文，2026 年上半年 <strong>38 分</strong> → 下半年 <strong>48 分</strong>，提高了 <strong>10 分</strong>。</p>
 
-术语看着眼熟，落笔却不知道怎么展开？来练笔场打一小局：照打热身、挖空回忆，再把提示收起来，用自己的话写出论证。面向系统架构设计师（软考高级），把表达练习拆成一道道能动手完成的关卡。
+<p align="center">术语看着眼熟，落笔却不知道怎么展开？来练笔场打一小局。<br>照打热身、挖空回忆，再把提示收起来，用自己的话写出论证。<br>面向系统架构设计师（软考高级），把表达练习拆成一道道能动手完成的关卡。</p>
 
 - **短回合，随时开一局**：一轮最多 5 题，从一个句子、一小段论证开始。
 - **连击、XP 与升级**：独立答对积攒连击，完成练习获得经验，看得见本轮进度与成长。
 - **提示逐步撤掉**：同一素材从照打练到续写，再挑战不看开头的独立表达。
 - **错题回来再战**：薄弱点留进错题本，下一轮专门练；术语还能从四选一切到直接回忆。
 
-**48 道练习 · 16 道四选一 · 3 组递进训练 · 无需注册 · 支持离线**
+<p align="center"><strong>48 道练习 · 16 道四选一 · 3 组递进训练 · 无需注册 · 支持离线</strong></p>
 
-**[在线开始练习 →](https://caoergou.github.io/ruankao-dojo/)** · [开发约定](AGENTS.md) · [贡献指南](CONTRIBUTING.md) · [MIT License](LICENSE)
+<p align="center"><a href="https://caoergou.github.io/ruankao-dojo/"><strong>在线开始练习 →</strong></a> · <a href="AGENTS.md">开发约定</a> · <a href="CONTRIBUTING.md">贡献指南</a> · <a href="LICENSE">MIT License</a></p>
 
 [![架构师练笔场桌面界面：训练导航、当前练习与本轮进度](docs/images/dojo-desktop.png)](https://caoergou.github.io/ruankao-dojo/)
 
@@ -73,7 +73,7 @@ npm run build:offline
 
 这两个命令只使用 Node.js 内置模块，无需先运行 `npm install`。
 
-`check` 检查入口资源引用、前端脚本语法，以及题库 ID 和关联数据的完整性。它不能代替浏览器交互验收或内容审校。
+`check` 检查入口资源引用、前端脚本语法，以及题库 ID 和关联数据的完整性，并运行保存冲突的回归用例。它不能代替浏览器交互验收或内容审校。
 
 离线版生成到 `docs/offline/架构师练笔场.html`，可直接打开，也可复制到其他设备。修改页面、样式或题库后，需要重新生成。不同浏览器对本地文件存储的支持有差异，使用前可先做一次导出和恢复练习。
 
