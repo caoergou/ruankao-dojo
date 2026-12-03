@@ -3,10 +3,10 @@ const LESSONS = [];
 const criteria = (label, words) => ({ label, words });
 
 function registerLesson(unit) {
-  const { id, name, tag, source, text, holes, cues, points, fast, fastSample, fastPoints } = unit;
+  const { id, name, tag, source, text, holes, cues, points, fast, fastSample, fastPoints, examArea = '架构设计与案例论证' } = unit;
   const loc = '虚构场景 · ' + name;
-  LESSONS.push({ id, name, tag, source, loc });
-  const common = { tag, source, loc, lesson: id, explain: '本题为独立编写的虚构训练场景。请按题意练习表达；关键词与字数反馈不判断方案正确性，也不预测考试成绩。' };
+  LESSONS.push({ id, name, tag, source, loc, examArea });
+  const common = { tag, source, loc, examArea, lesson: id, explain: '软考关联：' + examArea + '。本题为独立编写的虚构训练场景，练习按需求、措施、验证和取舍组织论证；关键词与字数反馈不判断方案正确性，也不预测考试成绩。' };
   BANK.push({ ...common, id: id + '-copy', type: 'type', kind: 'paragraph', title: name + ' · 照打', text });
   let prompt = text;
   holes.forEach((answers, index) => {
@@ -14,24 +14,24 @@ function registerLesson(unit) {
     prompt = prompt.replace(answers[0], `〔${index + 1}〕`);
   });
   BANK.push({ ...common, id: id + '-cloze', type: 'gap', kind: 'cloze', title: name + ' · 回忆', prompt, answers: holes, hints: holes.map(a => '回忆本段的“' + a[0].length + '字”关键表达') });
-  BANK.push({ ...common, id: id + '-rewrite', type: 'write', kind: 'rewrite', title: name + ' · 组织段落', prompt: '根据线索组织一段论证，交代目标、措施和检查方式，并保留适用条件。', cues, criteria: points, sample: text, minChars: 70, targetMax: 180 });
+  BANK.push({ ...common, id: id + '-rewrite', type: 'write', kind: 'rewrite', title: name + ' · 组织段落', prompt: '按系统架构设计论文的短段练习，说明需求约束、设计措施、验证与取舍。使用本题虚构条件，不编造实际取得的效果。', cues, criteria: points, sample: text, minChars: 70, targetMax: 180 });
   BANK.push({ ...common, id: id + '-sprint', type: 'write', kind: 'sprint', title: name + ' · 90秒表达', prompt: fast, cues: '先直接回答问题，再说明机制与适用条件。', criteria: fastPoints, sample: fastSample, minChars: 35, targetMax: 110, targetSeconds: 90 });
 }
 
 registerLesson({
-  id: 'open-library', name: '图书借阅：保存业务约束', tag: '数据约束', source: 'cases',
-  text: '假设社区图书室新增线上借阅功能，同一本实体书同一时间只能借给一位读者。设计中用借阅状态记录当前占用情况，并在确认借阅时检查状态转换。归还操作应记录实际归还时间，再使书籍恢复为可借。验证计划需要安排两位读者同时申请同一本书的情形，检查是否只生成一条有效借阅记录。该模型暂不处理预约排队，后续增加预约时还要补充规则。',
+  id: 'open-library', name: '图书借阅：保存业务约束', tag: '数据约束', source: 'cases', examArea: '数据库一致性、状态建模与并发控制',
+  text: '假设社区图书室新增线上借阅功能，同一本实体书同一时间只能借给一位读者。设计中用借阅状态记录占用情况，把可借检查与状态转换作为原子操作，防止两个请求同时通过检查。归还时记录时间并恢复可借状态。验证计划安排两位读者同时申请同一本书，检查是否只生成一条有效借阅记录，并补查重复归还。该模型暂不处理预约排队，新增预约前还需补充规则。',
   holes: [['借阅状态', '书籍借阅状态'], ['状态转换', '借阅状态转换'], ['预约排队', '排队预约']],
   cues: '一本实体书的占用约束 → 借阅与归还状态 → 同时申请的检查 → 暂不覆盖预约排队',
   points: [criteria('业务约束', ['同一本', '一位读者', '占用']), criteria('状态设计', ['状态', '归还']), criteria('并发检查', ['同时', '有效借阅']), criteria('范围边界', ['预约', '排队'])],
   fast: '模拟图书室中，只在页面上禁用已借出图书的按钮够用吗？用两三句话说明还要检查什么。',
-  fastSample: '页面按钮只能帮助用户理解当前状态。确认借阅时仍要检查实体书是否可借，并正确处理同时提交；否则旧页面上的两位读者仍可能申请同一本书。',
+  fastSample: '页面按钮只能帮助理解状态。服务端仍要把可借检查与状态更新作为原子操作，并验证两位读者同时提交的情况，避免两个旧页面都通过检查。',
   fastPoints: [criteria('页面作用', ['页面', '按钮']), criteria('业务检查', ['可借', '状态']), criteria('同时提交', ['同时', '两位', '并发'])]
 });
 
 registerLesson({
-  id: 'open-notice', name: '站内通知：区分事件与展示', tag: '接口契约', source: 'cases',
-  text: '假设读书会允许成员订阅活动提醒。活动时间变更后，系统先记录变更事件，再按订阅关系生成站内通知。事件说明发生了什么，通知则面向具体收件人，两者需要分开建模。页面读取通知时返回标题、生成时间和已读状态。验证应检查取消订阅后是否停止生成新通知，并说明已有通知是否保留。本例只设计站内展示，外部消息发送需要单独约定。',
+  id: 'open-notice', name: '站内通知：区分事件与展示', tag: '接口契约', source: 'cases', examArea: '事件驱动架构、接口契约与一致性',
+  text: '假设读书会允许成员订阅活动提醒。时间变更后，发布方记录变更事件，消费者按订阅关系生成站内通知。事件与收件人通知分开建模，减少发布方对通知逻辑的直接依赖。查询接口返回标题、生成时间和已读状态。异步处理需考虑重复与延迟；验证还应检查取消订阅后是否停止生成新通知。本例只设计站内展示，外部消息发送另行约定。',
   holes: [['变更事件', '活动变更事件'], ['订阅关系', '成员订阅关系'], ['已读状态', '阅读状态']],
   cues: '活动变更 → 事件与收件人通知分开 → 返回展示字段 → 检查取消订阅 → 限定站内范围',
   points: [criteria('触发来源', ['变更', '事件']), criteria('面向收件人', ['订阅', '收件人']), criteria('接口字段', ['标题', '时间', '状态']), criteria('取消订阅检查', ['取消', '停止']), criteria('讨论范围', ['站内', '外部'])],
@@ -41,8 +41,8 @@ registerLesson({
 });
 
 registerLesson({
-  id: 'open-writing', name: '活动预约：把结论写到证据上', tag: '论证表达', source: 'writing',
-  text: '假设一项活动预约功能已完成原型，下一步需要判断它是否适合试用。论证先写明使用场景与本轮目标，再列出需要检查的报名和取消流程。验证记录应包含输入条件、预期结果和实际观察，发现差异后调整规则或实现。报告只描述已经检查的场景，对尚未检查的移动端体验保留说明。这样可以让读者沿着证据理解结论，而无需依赖笼统评价。',
+  id: 'open-writing', name: '活动预约：把结论写到证据上', tag: '论证表达', source: 'writing', examArea: '质量需求验证与论文证据表达',
+  text: '假设活动预约原型需要判断是否适合试用。论证先写明使用场景、本轮目标和负载条件，再检查报名与取消流程。验证记录包含输入条件、预期结果和实际观察，并覆盖名额边界与异常提交。发现差异后调整规则或实现，在相同条件下复测。报告只描述已检查场景，对尚未检查的移动端体验保留说明，使质量结论与验证证据对应。',
   holes: [['使用场景', '业务场景'], ['预期结果', '期望结果'], ['实际观察', '实际结果']],
   cues: '原型试用目标 → 报名与取消 → 条件和结果 → 差异处理 → 未检查范围',
   points: [criteria('明确目标', ['目标', '试用']), criteria('验证对象', ['报名', '取消']), criteria('记录依据', ['输入', '预期', '观察']), criteria('保留边界', ['尚未', '未检查', '移动端'])],
