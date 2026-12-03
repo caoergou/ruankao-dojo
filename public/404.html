@@ -28,9 +28,10 @@
   <a id="homeLink" href="./">回练笔场 →</a>
 </main>
 <script>
-// GitHub Pages project sites live under /repository/; custom domains use /.
+// Project sites keep their prefix when inheriting the account's custom domain.
 const pathParts=location.pathname.split('/').filter(Boolean);
-document.getElementById('homeLink').href=location.hostname.endsWith('.github.io')&&pathParts.length>1?'/'+pathParts[0]+'/':'/';
+const projectSite=pathParts[0]==='ruankao-dojo'||(location.hostname.endsWith('.github.io')&&pathParts.length>1);
+document.getElementById('homeLink').href=projectSite?'/'+pathParts[0]+'/':'/';
 </script>
 </body>
 </html>
