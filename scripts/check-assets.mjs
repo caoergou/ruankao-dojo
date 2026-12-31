@@ -41,7 +41,7 @@ if (!notFoundScript) errors.push('404.html 缺少返回首页逻辑');
 else {
   for (const [hostname, pathname, expected] of [
     ['caoergou.github.io', '/ruankao-dojo/missing/nested', '/ruankao-dojo/'],
-    ['itseric.dev', '/ruankao-dojo/missing/nested', '/ruankao-dojo/'],
+    ['ruankao-dojo.itseric.dev', '/missing/nested', '/'],
     ['example.github.io', '/fork-name/missing', '/fork-name/'],
     ['localhost', '/missing', '/'],
     ['example.com', '/missing', '/'],

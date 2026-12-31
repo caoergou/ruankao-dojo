@@ -208,6 +208,6 @@ npm run dev
 
 本项目面向 **软考高级·系统架构设计师**：四选一与填空练习用于综合知识中的概念辨析，虚构案例与四关续写用于练习案例分析思路和论文论证。题目为独立编写的专项练习，未覆盖完整考试大纲，也不作为历年真题库或官方阅卷工具。知识方向、编写依据与当前边界见 [题目与软考的关联](docs/exam-alignment.md)。
 
-- **在线练习 URL**：[https://itseric.dev/ruankao-dojo/](https://itseric.dev/ruankao-dojo/)
+- **在线练习 URL**：[https://ruankao-dojo.itseric.dev/](https://ruankao-dojo.itseric.dev/)
 - **GitHub Pages 地址**：[https://caoergou.github.io/ruankao-dojo/](https://caoergou.github.io/ruankao-dojo/)（会跳转到上面的现有自定义域名）
 - **开源仓库 URL**：[https://github.com/caoergou/ruankao-dojo](https://github.com/caoergou/ruankao-dojo)
